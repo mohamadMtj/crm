@@ -1,0 +1,43 @@
+# Dependencies
+/node_modules/
+
+# Next.js build output
+/.next/
+/out/
+/coverage/
+
+# Local runtime data, uploads, and backups (NEVER commit real data)
+# Anchored to repo root so src/app/api/backups/ stays tracked.
+/data/
+/uploads/
+/backups/
+
+# Temporary / lock / log files
+*.tmp
+*.lock
+*.log
+npm-debug.log*
+yarn-error.log*
+.eslintcache
+
+# Exported spreadsheets / local secrets
+*.xlsx
+*.xls
+*.pem
+*.key
+
+# Local environment overrides (keep only sanitized .env.example)
+.env
+.env.*
+!.env.example
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo

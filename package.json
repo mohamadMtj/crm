@@ -1,0 +1,29 @@
+{
+  "name": "sales-performance-management",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-network Sales Performance Management System (Phase 0 Foundation)",
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "test": "node --test tests/*.test.js",
+    "verify:lan": "node scripts/verify-lan-config.js"
+  },
+  "dependencies": {
+    "@tesseract.js-data/fas": "^1.0.0",
+    "exceljs": "^4.4.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "tailwindcss": "4.3.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

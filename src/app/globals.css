@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/*
+ * Three-Layer Design Token Architecture (primitive -> semantic -> component)
+ * Guided by ui-ux-pro-max, design-system, ui-styling, and taste-design.
+ * Offline-safe Persian RTL palette: Neutral Porcelain + Deep Slate Graphite + Single Executive Teal Accent.
+ */
+:root {
+  color-scheme: light;
+
+  /* === 1. Primitive Tokens === */
+  --p-slate-0: #ffffff;
+  --p-slate-25: #fafbfc;
+  --p-slate-50: #f4f6f8;
+  --p-slate-100: #ebeef2;
+  --p-slate-200: #dce2e8;
+  --p-slate-300: #c5ced8;
+  --p-slate-400: #8a97a8;
+  --p-slate-500: #64748b;
+  --p-slate-600: #475569;
+  --p-slate-700: #334155;
+  --p-slate-800: #1e293b;
+  --p-slate-900: #0f172a;
+
+  /* Single Brand Accent: Executive Deep Teal (saturation < 80%) */
+  --p-teal-50: #f0fdfa;
+  --p-teal-100: #ccfbf1;
+  --p-teal-200: #99f6e4;
+  --p-teal-600: #0d9488;
+  --p-teal-700: #0f766e;
+  --p-teal-800: #115e59;
+  --p-teal-900: #134e4a;
+
+  /* Semantic Status Colors */
+  --p-emerald-50: #ecfdf5;
+  --p-emerald-200: #a7f3d0;
+  --p-emerald-700: #047857;
+  --p-emerald-800: #065f46;
+
+  --p-amber-50: #fffbeb;
+  --p-amber-200: #fde68a;
+  --p-amber-600: #d97706;
+  --p-amber-800: #92400e;
+
+  --p-red-50: #fef2f2;
+  --p-red-200: #fecaca;
+  --p-red-600: #dc2626;
+  --p-red-700: #b91c1c;
+  --p-red-800: #991b1b;
+
+  --p-sky-50: #f0f9ff;
+  --p-sky-200: #bae6fd;
+  --p-sky-700: #0369a1;
+  --p-sky-800: #075985;
+
+  /* === 2. Semantic Tokens === */
+  --bg-canvas: var(--p-slate-50);
+  --bg-surface: var(--p-slate-0);
+  --bg-surface-subtle: var(--p-slate-25);
+  --bg-surface-muted: var(--p-slate-100);
+
+  --text-primary: var(--p-slate-900);
+  --text-secondary: var(--p-slate-600);
+  --text-muted: var(--p-slate-500);
+  --text-inverse: var(--p-slate-0);
+
+  --border-subtle: var(--p-slate-200);
+  --border-strong: var(--p-slate-300);
+
+  --brand: var(--p-teal-700);
+  --brand-hover: var(--p-teal-800);
+  --brand-active: var(--p-teal-900);
+  --brand-soft: var(--p-teal-50);
+  --brand-border: var(--p-teal-200);
+
+  --status-success-bg: var(--p-emerald-50);
+  --status-success-border: var(--p-emerald-200);
+  --status-success-text: var(--p-emerald-800);
+
+  --status-warning-bg: var(--p-amber-50);
+  --status-warning-border: var(--p-amber-200);
+  --status-warning-text: var(--p-amber-800);
+
+  --status-danger-bg: var(--p-red-50);
+  --status-danger-border: var(--p-red-200);
+  --status-danger-text: var(--p-red-800);
+
+  --status-info-bg: var(--p-sky-50);
+  --status-info-border: var(--p-sky-200);
+  --status-info-text: var(--p-sky-800);
+
+  /* === 3. Component & Elevation Tokens === */
+  --radius-sm: 0.5rem;   /* 8px */
+  --radius-md: 0.625rem; /* 10px */
+  --radius-lg: 0.875rem; /* 14px */
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+
+  --sidebar-width: 16.5rem;
+  --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.22);
+
+  /* Font stack: Vazirmatn first (if locally installed), offline OS fallbacks */
+  --font-persian: "Vazirmatn", "IRANSansX", "IRANSans", "Segoe UI", Tahoma, Arial, system-ui, sans-serif;
+  --font-mono-safe: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-subtle: var(--bg-surface-subtle);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-border: var(--brand-border);
+  --font-sans: var(--font-persian);
+  --font-mono: var(--font-mono-safe);
+}
+
+html {
+  font-family: var(--font-persian);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-persian);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.surface-subtle {
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+/* Accessible focus ring across interactive controls */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Custom subtle scrollbars for desktop tables/sidebar */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--p-slate-300);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--p-slate-400);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
